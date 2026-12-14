@@ -122,7 +122,7 @@ export function SceneUniverse({ onComplete }: SceneUniverseProps) {
           }}
           className="magical-btn text-base sm:text-lg px-8 py-3"
         >
-          <span>Release 21 Wishes</span>
+          <span>Heart-to-Heart Moments</span>
           <ArrowRight className="w-4 h-4" aria-hidden="true" />
         </button>
       </motion.div>

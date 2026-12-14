@@ -126,6 +126,7 @@ export function SceneVrindavanFlight({
     photoRevealLine1,
     photoRevealLine2,
     sisterPhotoUrl,
+    photoPositionClass,
     arrivalHeadline,
     arrivalSubtext,
   } = birthdayConfig.vrindavanFlight;
@@ -275,20 +276,21 @@ export function SceneVrindavanFlight({
             className="fixed inset-0 z-30 flex items-center justify-center px-5 pointer-events-none"
           >
             <div className="pointer-events-auto max-w-lg w-full rounded-3xl bg-[#160824]/88 border border-amber-200/45 p-5 sm:p-7 text-center shadow-[0_24px_70px_rgba(0,0,0,0.75)]">
-              {/* Unchanged Sister Photograph in Ethereal Frame */}
-              <div className="mx-auto w-[210px] sm:w-[250px] aspect-[4/3] rounded-xl overflow-hidden border-2 border-amber-200/65 bg-[#220d36] shadow-[0_0_32px_rgba(255,212,138,0.28)]">
+              {/* Portrait Photograph in Ethereal Frame */}
+              <div className="mx-auto w-[190px] sm:w-[224px] aspect-[4/5] rounded-xl overflow-hidden border-2 border-amber-200/65 bg-[#220d36] shadow-[0_0_32px_rgba(255,212,138,0.28)]">
                 {sisterPhotoUrl && !photoImgFailed ? (
                   <img
                     src={sisterPhotoUrl}
                     alt={`${birthdayConfig.displayName}`}
                     referrerPolicy="no-referrer"
                     onError={() => setPhotoImgFailed(true)}
-                    className="w-full h-full object-cover"
+                    className={`w-full h-full object-cover ${photoPositionClass ?? 'object-center'}`}
                   />
                 ) : (
                   <KeepsakePhoto
                     photoUrl={birthdayConfig.personalLetter.photoUrl}
                     alt={birthdayConfig.displayName}
+                    objectPositionClass={birthdayConfig.personalLetter.photoPositionClass}
                     variant="sunset"
                   />
                 )}

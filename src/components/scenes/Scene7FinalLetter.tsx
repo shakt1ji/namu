@@ -35,13 +35,14 @@ export function Scene7FinalLetter({ onComplete }: Scene7FinalLetterProps) {
   useEffect(() => {
     if (!opened || isTypingComplete) return;
     const speed = Math.max(12, birthdayConfig.sceneSettings.letterTypingSpeedMs);
+    const step = totalChars > 650 ? 2 : 1;
     const id = window.setInterval(() => {
       setRevealedChars((prev) => {
-        if (prev + 1 >= totalChars) {
+        if (prev + step >= totalChars) {
           window.clearInterval(id);
           return totalChars;
         }
-        return prev + 1;
+        return prev + step;
       });
     }, speed);
     return () => window.clearInterval(id);
@@ -77,8 +78,8 @@ export function Scene7FinalLetter({ onComplete }: Scene7FinalLetterProps) {
             key="sealed-letter"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 1.08 }}
-            transition={{ duration: 0.85 }}
+            exit={{ opacity: 0, scale: 1.06, transition: { duration: 0.35 } }}
+            transition={{ duration: 0.65 }}
             className="flex flex-col items-center text-center max-w-xl"
           >
             <p className="font-display italic text-xl sm:text-3xl text-pink-100/90 text-glow-pink text-balance mb-10">
@@ -148,20 +149,22 @@ export function Scene7FinalLetter({ onComplete }: Scene7FinalLetterProps) {
           >
             <div className="w-full flex flex-col lg:flex-row items-center lg:items-start justify-center gap-6 lg:gap-8 px-1 py-2">
               {/* Handwritten Parchment Letter */}
-              <article className="relative w-full max-w-xl rounded-2xl parchment-paper border border-amber-200/75 px-6 sm:px-10 py-7 sm:py-9 text-rose-950">
+              <article className="relative w-full max-w-2xl rounded-2xl parchment-paper border border-amber-200/75 px-6 sm:px-10 py-7 sm:py-9 text-rose-950">
                 <div className="space-y-4">
                   <h2 className="font-hand text-3xl sm:text-4xl font-semibold text-rose-900 min-h-[2.4rem]">
                     {visibleLines[0]}
                   </h2>
 
-                  {visibleLines.slice(1, -1).map((text, idx) => (
-                    <p
-                      key={idx}
-                      className="font-hand text-xl sm:text-2xl leading-relaxed text-rose-950/90 min-h-[1.6rem]"
-                    >
-                      {text}
-                    </p>
-                  ))}
+                  {visibleLines.slice(1, -1).map((text, idx) =>
+                    text ? (
+                      <p
+                        key={idx}
+                        className="font-hand text-xl sm:text-2xl leading-relaxed text-rose-950/90"
+                      >
+                        {text}
+                      </p>
+                    ) : null
+                  )}
 
                   {visibleLines[visibleLines.length - 1] && (
                     <p className="pt-2 font-hand text-2xl sm:text-3xl font-semibold text-rose-900 whitespace-pre-line">
@@ -171,11 +174,11 @@ export function Scene7FinalLetter({ onComplete }: Scene7FinalLetterProps) {
                 </div>
 
                 {!isTypingComplete && (
-                  <div className="mt-4 flex justify-end">
+                  <div className="mt-5 flex justify-end">
                     <button
                       type="button"
                       onClick={() => setRevealedChars(totalChars)}
-                      className="text-xs font-display tracking-wider text-rose-800/70 hover:text-rose-950 underline underline-offset-4 cursor-pointer"
+                      className="px-3.5 py-1.5 rounded-full bg-rose-900/10 hover:bg-rose-900/18 border border-rose-900/25 text-xs font-display font-semibold tracking-wider text-rose-900 transition-colors cursor-pointer"
                     >
                       Reveal full letter
                     </button>
@@ -183,21 +186,22 @@ export function Scene7FinalLetter({ onComplete }: Scene7FinalLetterProps) {
                 )}
               </article>
 
-              {/* Replaceable Personal Keepsake Photograph with Finger 3D Tilt */}
+              {/* Personal Keepsake Photograph with Finger 3D Tilt */}
               <motion.figure
-                initial={{ opacity: 0, rotate: 4, y: 18 }}
+                initial={{ opacity: 0, rotate: 4, y: 14 }}
                 animate={{ opacity: 1, rotate: 2, y: 0 }}
-                transition={{ delay: 0.55, duration: 0.85 }}
-                className="shrink-0 w-[232px] sm:w-[254px]"
+                transition={{ delay: 0.2, duration: 0.65 }}
+                className="shrink-0 w-[232px] sm:w-[258px] lg:sticky lg:top-20"
               >
                 <InteractiveTiltCard
                   maxTilt={14}
                   className="w-full rounded-xl bg-[#fff8f4] p-3 pb-5 shadow-[0_20px_50px_rgba(8,2,18,0.65)]"
                 >
-                  <div className="w-full aspect-[4/3] rounded-md overflow-hidden bg-[#230e38]">
+                  <div className="w-full aspect-[4/5] rounded-md overflow-hidden bg-[#230e38]">
                     <KeepsakePhoto
                       photoUrl={birthdayConfig.personalLetter.photoUrl}
                       alt={birthdayConfig.personalLetter.photoCaption}
+                      objectPositionClass={birthdayConfig.personalLetter.photoPositionClass}
                       variant="sunset"
                     />
                   </div>

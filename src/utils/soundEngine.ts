@@ -92,6 +92,71 @@ class SoundEngine {
     return this.muted;
   }
 
+  private volumeFadeId: number | null = null;
+
+  private ensureFullTrack(): HTMLAudioElement | null {
+    if (!birthdayConfig.music.fullSongUrl || typeof Audio === 'undefined') return null;
+    if (!this.fullTrackAudio) {
+      const audio = new Audio(birthdayConfig.music.fullSongUrl);
+      audio.loop = true;
+      audio.preload = 'auto';
+      audio.volume = birthdayConfig.music.volume;
+      this.fullTrackAudio = audio;
+    }
+    return this.fullTrackAudio;
+  }
+
+  private getTargetTrackVolume(): number {
+    const base = birthdayConfig.music.volume;
+    if (this.ducked) return base * 0.22;
+    if (this.letterMode) return base * 0.58;
+    if (this.flightActive) return base * 0.74;
+    return base;
+  }
+
+  private fadeTrackVolume(target: number, durationMs = 500) {
+    const audio = this.fullTrackAudio;
+    if (!audio || typeof window === 'undefined') return;
+    if (this.volumeFadeId !== null) {
+      window.cancelAnimationFrame(this.volumeFadeId);
+      this.volumeFadeId = null;
+    }
+    const startVol = audio.volume;
+    const clampedTarget = Math.max(0, Math.min(1, target));
+    const startTime = performance.now();
+    const step = (now: number) => {
+      const t = Math.min(1, (now - startTime) / Math.max(1, durationMs));
+      audio.volume = startVol + (clampedTarget - startVol) * t;
+      if (t < 1) {
+        this.volumeFadeId = window.requestAnimationFrame(step);
+      } else {
+        this.volumeFadeId = null;
+      }
+    };
+    this.volumeFadeId = window.requestAnimationFrame(step);
+  }
+
+  /**
+   * Attempts to begin continuous playback immediately on page load.
+   * If browser autoplay policy blocks unmuted playback, returns false silently
+   * so the very first tap/click anywhere starts the song cleanly.
+   */
+  public tryAutoplayOnLoad(): void {
+    if (this.muted || this.started) return;
+    const audio = this.ensureFullTrack();
+    if (!audio) return;
+    audio.volume = this.getTargetTrackVolume();
+    audio
+      .play()
+      .then(() => {
+        this.started = true;
+        this.notify();
+      })
+      .catch(() => {
+        // Browser requires a user gesture first; window gesture listener will trigger startExperienceAudio()
+      });
+  }
+
   public startExperienceAudio(): void {
     this.ensureContext();
     if (!this.started) {
@@ -103,23 +168,19 @@ class SoundEngine {
       return;
     }
 
-    // If user configured their own full-length song file, loop that smoothly
-    if (birthdayConfig.music.fullSongUrl && typeof Audio !== 'undefined') {
-      if (!this.fullTrackAudio) {
-        const audio = new Audio(birthdayConfig.music.fullSongUrl);
-        audio.loop = true;
-        audio.volume = birthdayConfig.music.volume;
-        this.fullTrackAudio = audio;
+    const audio = this.ensureFullTrack();
+    if (audio) {
+      audio.volume = this.getTargetTrackVolume();
+      if (audio.paused) {
+        audio.play().catch(() => {
+          this.startRomanticScore();
+        });
       }
-      this.fullTrackAudio.play().catch(() => {
-        this.startRomanticScore();
-      });
       this.notify();
       return;
     }
 
-    // Otherwise: play the real chorus snippet ONCE on opening with a silky fade into
-    // our long, warm evolving romantic waltz arrangement (zero short-clip looping!).
+    // Fallback when no fullSongUrl is configured
     this.startRomanticScore();
     this.playChorusHighlightOnce();
     this.notify();
@@ -331,11 +392,14 @@ class SoundEngine {
       this.stopFlightNodesOnly();
     } else {
       this.ensureContext();
+      const audio = this.ensureFullTrack();
+      if (audio) {
+        audio.volume = this.getTargetTrackVolume();
+        audio.play().catch(() => {});
+      }
       if (this.flightActive) {
         this.startFlightAudio();
-      } else if (this.fullTrackAudio) {
-        this.fullTrackAudio.play().catch(() => {});
-      } else {
+      } else if (!audio) {
         this.startRomanticScore();
       }
     }
@@ -347,7 +411,7 @@ class SoundEngine {
   public duckForMoment(duck: boolean) {
     this.ducked = duck;
     if (this.fullTrackAudio && !this.muted) {
-      this.fullTrackAudio.volume = duck ? birthdayConfig.music.volume * 0.2 : birthdayConfig.music.volume;
+      this.fadeTrackVolume(this.getTargetTrackVolume(), duck ? 320 : 650);
     }
     if (this.chorusClipAudio && !this.muted) {
       this.chorusClipAudio.volume = duck ? 0.1 : Math.min(0.65, birthdayConfig.music.volume);
@@ -357,9 +421,7 @@ class SoundEngine {
   public setLetterPianoMode(active: boolean) {
     this.letterMode = active;
     if (this.fullTrackAudio && !this.muted) {
-      this.fullTrackAudio.volume = active
-        ? birthdayConfig.music.volume * 0.45
-        : birthdayConfig.music.volume;
+      this.fadeTrackVolume(this.getTargetTrackVolume(), 600);
     }
   }
 
@@ -541,13 +603,15 @@ class SoundEngine {
   public startFlightAudio() {
     this.flightActive = true;
     this.flightPhase = 'takeoff';
-    // Crossfade cleanly: pause birthday track while flight score & wind lead (no double tracks)
-    this.fullTrackAudio?.pause();
-    if (this.chorusClipAudio) {
-      this.chorusClipAudio.pause();
-      this.chorusActive = false;
+    const hasFullSong = Boolean(birthdayConfig.music.fullSongUrl);
+
+    if (!hasFullSong) {
+      if (this.chorusClipAudio) {
+        this.chorusClipAudio.pause();
+        this.chorusActive = false;
+      }
+      this.stopRomanticScore();
     }
-    this.stopRomanticScore();
 
     if (this.muted) return;
     const ctx = this.ensureContext();
@@ -556,7 +620,20 @@ class SoundEngine {
     this.started = true;
     this.notify();
 
-    // Continuous sculpted stereo wind ambience buffer
+    // Keep "I Think They Call This Love" playing smoothly through the 3D flight!
+    if (hasFullSong) {
+      const audio = this.ensureFullTrack();
+      if (audio) {
+        if (audio.paused) {
+          audio.volume = this.getTargetTrackVolume();
+          audio.play().catch(() => {});
+        } else {
+          this.fadeTrackVolume(this.getTargetTrackVolume(), 700);
+        }
+      }
+    }
+
+    // Continuous sculpted stereo wind ambience buffer (soft bed beneath the song)
     if (!this.windNode) {
       const length = ctx.sampleRate * 3;
       const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
@@ -564,7 +641,6 @@ class SoundEngine {
       let lastOut = 0;
       for (let i = 0; i < length; i++) {
         const white = Math.random() * 2 - 1;
-        // Soft pink-ish wind noise
         lastOut = (lastOut + 0.04 * white) / 1.04;
         data[i] = lastOut * 2.8;
       }
@@ -580,7 +656,7 @@ class SoundEngine {
 
       const gain = ctx.createGain();
       gain.gain.setValueAtTime(0.0001, ctx.currentTime);
-      gain.gain.linearRampToValueAtTime(0.06, ctx.currentTime + 1.2);
+      gain.gain.linearRampToValueAtTime(hasFullSong ? 0.032 : 0.06, ctx.currentTime + 1.2);
 
       src.connect(filter);
       filter.connect(gain);
@@ -592,7 +668,10 @@ class SoundEngine {
       this.windGain = gain;
     }
 
-    this.startFlightMusicalLoop();
+    // Only layer the procedural flute loop if no full song MP3 is playing (no clashing melodies)
+    if (!hasFullSong) {
+      this.startFlightMusicalLoop();
+    }
   }
 
   private startFlightMusicalLoop() {
@@ -759,10 +838,13 @@ class SoundEngine {
   public stopFlightAudio() {
     this.flightActive = false;
     this.stopFlightNodesOnly();
-    // Smoothly resume the birthday romantic score when leaving flight for the Final Letter
+    // Smoothly restore the birthday song volume when leaving flight for the Final Letter
     if (!this.muted && this.started) {
       if (this.fullTrackAudio) {
-        this.fullTrackAudio.play().catch(() => {});
+        if (this.fullTrackAudio.paused) {
+          this.fullTrackAudio.play().catch(() => {});
+        }
+        this.fadeTrackVolume(this.getTargetTrackVolume(), 650);
       } else {
         this.startRomanticScore();
       }

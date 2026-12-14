@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence } from 'motion/react';
-import { Volume2, VolumeX } from 'lucide-react';
+import { Music, Volume2, VolumeX } from 'lucide-react';
 import { MagicalBackdrop, type SceneMood } from './components/MagicalBackdrop';
 import { Scene1Envelope } from './components/scenes/Scene1Envelope';
 import { Scene2ArrowChallenge } from './components/scenes/Scene2ArrowChallenge';
@@ -8,13 +8,15 @@ import { Scene3MagicalGarden } from './components/scenes/Scene3MagicalGarden';
 import { Scene4MiniGames } from './components/scenes/Scene4MiniGames';
 import { Scene5MemoryMachine } from './components/scenes/Scene5MemoryMachine';
 import { SceneUniverse } from './components/scenes/SceneUniverse';
+import { SceneHeartMoments } from './components/scenes/SceneHeartMoments';
 import { Scene6Wishes } from './components/scenes/Scene6Wishes';
 import { SceneVrindavanFlight } from './components/scenes/SceneVrindavanFlight';
 import { Scene7FinalLetter } from './components/scenes/Scene7FinalLetter';
 import { Scene8Celebration } from './components/scenes/Scene8Celebration';
+import { birthdayConfig } from './config/birthdayConfig';
 import { soundEngine } from './utils/soundEngine';
 
-type SceneIndex = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
+type SceneIndex = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11;
 
 const SCENE_MOODS: Record<SceneIndex, SceneMood> = {
   1: 'envelope',
@@ -23,22 +25,58 @@ const SCENE_MOODS: Record<SceneIndex, SceneMood> = {
   4: 'minigames',
   5: 'memories',
   6: 'universe',
-  7: 'wishes',
+  7: 'memories',
   8: 'wishes',
-  9: 'letter',
-  10: 'celebration',
+  9: 'wishes',
+  10: 'letter',
+  11: 'celebration',
 };
 
+function getInitialScene(): SceneIndex {
+  if (typeof window === 'undefined') return 1;
+  const raw = new URLSearchParams(window.location.search).get('scene');
+  const parsed = raw ? Number.parseInt(raw, 10) : 1;
+  if (Number.isInteger(parsed) && parsed >= 1 && parsed <= 11) {
+    return parsed as SceneIndex;
+  }
+  return 1;
+}
+
 export default function App() {
-  const [scene, setScene] = useState<SceneIndex>(1);
+  const [scene, setScene] = useState<SceneIndex>(getInitialScene);
   const [replayKey, setReplayKey] = useState(0);
   const [muted, setMuted] = useState(false);
+  const [audioStarted, setAudioStarted] = useState(false);
   const [flight3DActive, setFlight3DActive] = useState(false);
 
   useEffect(() => {
-    return soundEngine.subscribe((isMuted) => {
+    const unsub = soundEngine.subscribe((isMuted, isStarted) => {
       setMuted(isMuted);
+      setAudioStarted(isStarted);
     });
+
+    // Attempt gentle autoplay immediately; if browser blocks before gesture,
+    // start smoothly on the very first tap, click, or keypress anywhere on the page.
+    soundEngine.tryAutoplayOnLoad();
+
+    const unlockOnFirstGesture = (e: Event) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('[data-sound-toggle="true"]')) return;
+      if (!soundEngine.isMuted()) {
+        soundEngine.startExperienceAudio();
+      }
+      window.removeEventListener('pointerdown', unlockOnFirstGesture);
+      window.removeEventListener('keydown', unlockOnFirstGesture);
+    };
+
+    window.addEventListener('pointerdown', unlockOnFirstGesture, { passive: true });
+    window.addEventListener('keydown', unlockOnFirstGesture);
+
+    return () => {
+      unsub();
+      window.removeEventListener('pointerdown', unlockOnFirstGesture);
+      window.removeEventListener('keydown', unlockOnFirstGesture);
+    };
   }, []);
 
   // Scroll smoothly to top on every scene change on mobile phones
@@ -47,6 +85,10 @@ export default function App() {
   }, [scene]);
 
   const handleToggleSound = () => {
+    if (!audioStarted && !muted) {
+      soundEngine.startExperienceAudio();
+      return;
+    }
     soundEngine.toggleMute();
   };
 
@@ -61,20 +103,41 @@ export default function App() {
       {/* Persistent Layered Magical Sky Canvas (pauses cleanly while full-screen 3D WebGL Flight is active) */}
       {!flight3DActive && <MagicalBackdrop mood={SCENE_MOODS[scene]} />}
 
-      {/* Discreet Floating Sound Control */}
+      {/* Discreet Floating Soundtrack Control */}
       <div className="fixed top-4 right-4 sm:top-5 sm:right-5 z-50">
         <button
           type="button"
+          data-sound-toggle="true"
           onClick={handleToggleSound}
-          aria-label={muted ? 'Unmute music and sounds' : 'Mute music and sounds'}
-          title={muted ? 'Unmute' : 'Mute'}
-          className={`w-11 h-11 rounded-full flex items-center justify-center text-pink-100 hover:border-amber-200/60 hover:scale-105 transition-transform cursor-pointer focus-visible:outline-2 focus-visible:outline-[#ffd48a] ${
+          aria-label={
+            muted
+              ? `Unmute ${birthdayConfig.music.title} by ${birthdayConfig.music.artist}`
+              : !audioStarted
+                ? `Play ${birthdayConfig.music.title} by ${birthdayConfig.music.artist}`
+                : `Mute ${birthdayConfig.music.title} by ${birthdayConfig.music.artist}`
+          }
+          title={`${birthdayConfig.music.title} — ${birthdayConfig.music.artist}`}
+          className={`h-11 rounded-full flex items-center gap-2.5 px-3 sm:px-4 text-pink-100 hover:border-amber-200/60 hover:scale-[1.03] transition-transform cursor-pointer focus-visible:outline-2 focus-visible:outline-[#ffd48a] ${
             flight3DActive
               ? 'bg-[#160824]/85 border border-amber-200/35'
               : 'magical-glass'
           }`}
         >
-          {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+          <span className="hidden sm:flex flex-col items-end leading-tight text-right pr-0.5">
+            <span className="font-display text-xs tracking-wide text-amber-100 whitespace-nowrap">
+              {birthdayConfig.music.title}
+            </span>
+            <span className="font-display italic text-[11px] text-pink-200/75 whitespace-nowrap">
+              {muted ? 'Muted' : audioStarted ? birthdayConfig.music.artist : `Tap to play · ${birthdayConfig.music.artist}`}
+            </span>
+          </span>
+          {muted ? (
+            <VolumeX className="w-4 h-4 shrink-0" aria-hidden="true" />
+          ) : audioStarted ? (
+            <Volume2 className="w-4 h-4 shrink-0 text-amber-200" aria-hidden="true" />
+          ) : (
+            <Music className="w-4 h-4 shrink-0 text-amber-200" aria-hidden="true" />
+          )}
         </button>
       </div>
 
@@ -100,19 +163,22 @@ export default function App() {
             <SceneUniverse key="scene-universe" onComplete={() => setScene(7)} />
           )}
           {scene === 7 && (
-            <Scene6Wishes key="scene-6" onComplete={() => setScene(8)} />
+            <SceneHeartMoments key="scene-heart-moments" onComplete={() => setScene(8)} />
           )}
           {scene === 8 && (
+            <Scene6Wishes key="scene-6" onComplete={() => setScene(9)} />
+          )}
+          {scene === 9 && (
             <SceneVrindavanFlight
               key="scene-vrindavan-flight"
-              onComplete={() => setScene(9)}
+              onComplete={() => setScene(10)}
               onFlightActiveChange={setFlight3DActive}
             />
           )}
-          {scene === 9 && (
-            <Scene7FinalLetter key="scene-7" onComplete={() => setScene(10)} />
-          )}
           {scene === 10 && (
+            <Scene7FinalLetter key="scene-7" onComplete={() => setScene(11)} />
+          )}
+          {scene === 11 && (
             <Scene8Celebration key="scene-8" onReplay={handleReplay} />
           )}
         </AnimatePresence>

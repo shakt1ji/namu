@@ -500,14 +500,29 @@ export function MagicalBackdrop({ mood, dimmed = false }: MagicalBackdropProps) 
       }
       ctx.globalAlpha = 1;
 
-      frameId = window.requestAnimationFrame(render);
+      if (!prefersReduced) {
+        frameId = window.requestAnimationFrame(render);
+      }
     };
 
-    frameId = window.requestAnimationFrame(render);
+    const handleResize = () => {
+      resize();
+      if (prefersReduced) {
+        render();
+      }
+    };
+    window.removeEventListener('resize', resize);
+    window.addEventListener('resize', handleResize);
+
+    if (prefersReduced) {
+      render();
+    } else {
+      frameId = window.requestAnimationFrame(render);
+    }
 
     return () => {
       window.cancelAnimationFrame(frameId);
-      window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', handleResize);
       window.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);

@@ -6,6 +6,7 @@ interface KeepsakePhotoProps {
   alt: string;
   variant?: MemoryItem['artworkVariant'];
   className?: string;
+  objectPositionClass?: string;
 }
 
 export function KeepsakePhoto({
@@ -13,6 +14,7 @@ export function KeepsakePhoto({
   alt,
   variant = 'sunset',
   className = '',
+  objectPositionClass = 'object-center',
 }: KeepsakePhotoProps) {
   const [failed, setFailed] = useState(false);
 
@@ -23,7 +25,7 @@ export function KeepsakePhoto({
         alt={alt}
         referrerPolicy="no-referrer"
         onError={() => setFailed(true)}
-        className={`w-full h-full object-cover ${className}`}
+        className={`w-full h-full object-cover ${objectPositionClass} ${className}`}
       />
     );
   }

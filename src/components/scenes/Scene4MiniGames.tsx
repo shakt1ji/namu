@@ -109,7 +109,7 @@ function ScratchCardSurface({
     ctx.fillText('Scratch gently here', w / 2, h / 2 - 12);
     ctx.font = '600 15px "Cormorant Garamond", Georgia, serif';
     ctx.fillStyle = 'rgba(64, 16, 44, 0.68)';
-    ctx.fillText('a hidden promise for Twinkle Didi', w / 2, h / 2 + 16);
+    ctx.fillText(`a hidden promise for ${birthdayConfig.displayName}`, w / 2, h / 2 + 16);
   }, []);
 
   useEffect(() => {
@@ -167,26 +167,27 @@ function ScratchCardSurface({
   };
 
   return (
-    <InteractiveTiltCard maxTilt={revealed ? 12 : 4} className="w-full max-w-[356px] rounded-2xl">
-      <div className="relative w-full h-[252px] sm:h-[272px] rounded-2xl overflow-hidden magical-glass shadow-2xl">
+    <InteractiveTiltCard maxTilt={revealed ? 12 : 4} className="w-full max-w-[368px] rounded-2xl">
+      <div className="relative w-full h-[292px] sm:h-[312px] rounded-2xl overflow-hidden magical-glass shadow-2xl">
         {/* Underlying Personal Surprise Content */}
-        <div className="absolute inset-0 p-6 flex flex-col items-center justify-center text-center bg-gradient-to-br from-[#2d1244] via-[#461853] to-[#260d36]">
+        <div className="absolute inset-0 px-5 py-5 flex flex-col items-center justify-center text-center bg-gradient-to-br from-[#2d1244] via-[#461853] to-[#260d36]">
           {birthdayConfig.scratchCard.photoUrl ? (
-            <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-amber-200/70 mb-3 shadow-lg">
+            <div className="w-18 h-18 sm:w-20 sm:h-20 shrink-0 rounded-full overflow-hidden border-2 border-amber-200/75 mb-2.5 shadow-lg">
               <KeepsakePhoto
                 photoUrl={birthdayConfig.scratchCard.photoUrl}
                 alt={birthdayConfig.scratchCard.heading}
+                objectPositionClass={birthdayConfig.scratchCard.objectPositionClass}
                 variant="sunset"
               />
             </div>
           ) : null}
-          <p className="font-hand text-3xl text-amber-200 text-glow-gold">
+          <p className="font-hand text-2xl sm:text-3xl text-amber-200 text-glow-gold leading-tight">
             {birthdayConfig.scratchCard.heading}
           </p>
-          <p className="mt-2 font-display text-base sm:text-lg text-pink-50/95 leading-relaxed">
+          <p className="mt-1.5 font-display text-sm sm:text-base text-pink-50/95 leading-snug">
             {birthdayConfig.scratchCard.message}
           </p>
-          <p className="mt-3 font-hand text-xl text-pink-200">
+          <p className="mt-2 font-hand text-xl text-pink-200">
             {birthdayConfig.scratchCard.subNote}
           </p>
         </div>

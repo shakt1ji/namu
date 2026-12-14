@@ -202,7 +202,7 @@ export function Scene5MemoryMachine({ onComplete }: Scene5MemoryMachineProps) {
                 </button>
 
                 {/* Finger-Reactive 3D Polaroid Showcase */}
-                <div className="relative w-[252px] sm:w-[360px] min-h-[328px] sm:min-h-[404px] flex items-center justify-center">
+                <div className="relative w-[244px] sm:w-[308px] min-h-[388px] sm:min-h-[466px] flex items-center justify-center">
                   <div
                     aria-hidden="true"
                     className="absolute inset-x-3 top-4 bottom-4 rounded-xl bg-white/10 border border-pink-200/20 -rotate-6 pointer-events-none"
@@ -224,20 +224,21 @@ export function Scene5MemoryMachine({ onComplete }: Scene5MemoryMachineProps) {
                     >
                       <InteractiveTiltCard
                         maxTilt={14}
-                        className="w-full rounded-xl bg-[#fff8f4] p-3.5 sm:p-4 pb-6 shadow-[0_24px_60px_rgba(8,2,18,0.72),0_0_38px_rgba(255,180,210,0.3)]"
+                        className="w-full rounded-xl bg-[#fff8f4] p-3 sm:p-3.5 pb-5 shadow-[0_24px_60px_rgba(8,2,18,0.72),0_0_38px_rgba(255,180,210,0.3)]"
                       >
-                        <div className="w-full aspect-[4/3] rounded-md overflow-hidden bg-[#1e0d33] shadow-inner">
+                        <div className="w-full aspect-[4/5] rounded-md overflow-hidden bg-[#1e0d33] shadow-inner">
                           <KeepsakePhoto
                             photoUrl={activeMemory.photoUrl}
                             alt={activeMemory.title}
+                            objectPositionClass={activeMemory.objectPositionClass}
                             variant={activeMemory.artworkVariant}
                           />
                         </div>
-                        <div className="mt-4 px-1 text-center">
+                        <div className="mt-3.5 px-1 text-center">
                           <h3 className="font-hand text-2xl sm:text-3xl text-rose-950 leading-none">
                             {activeMemory.title}
                           </h3>
-                          <p className="mt-2 font-display italic text-sm sm:text-base text-rose-900/80 leading-snug">
+                          <p className="mt-1.5 font-display italic text-sm sm:text-base text-rose-900/80 leading-snug">
                             {activeMemory.caption}
                           </p>
                         </div>
@@ -254,6 +255,32 @@ export function Scene5MemoryMachine({ onComplete }: Scene5MemoryMachineProps) {
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>
+              </div>
+
+              {/* Memory Selector Dots */}
+              <div className="flex items-center justify-center gap-2 mt-1" role="tablist" aria-label="Memory photos">
+                {memories.map((mem, idx) => {
+                  const isActive = idx === currentIdx;
+                  return (
+                    <button
+                      key={mem.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-label={`View memory ${idx + 1}: ${mem.title}`}
+                      onClick={() => {
+                        setDirection(idx >= currentIdx ? 1 : -1);
+                        setCurrentIdx(idx);
+                        soundEngine.playSparkle();
+                      }}
+                      className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#ffd48a] ${
+                        isActive
+                          ? 'w-7 bg-amber-200 shadow-[0_0_12px_#ffd48a]'
+                          : 'w-2.5 bg-pink-200/35 hover:bg-pink-200/65'
+                      }`}
+                    />
+                  );
+                })}
               </div>
 
               <p className="font-display italic text-xs sm:text-sm text-pink-200/70">
