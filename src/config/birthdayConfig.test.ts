@@ -105,3 +105,27 @@ test('emotional long love letter includes rich paragraphs with emojis and heartM
   assert.equal(birthdayConfig.heartMoments.openWhenNotes.length, 4);
   assert.equal(birthdayConfig.heartMoments.promises.length, 5);
 });
+
+test('chocolateBox includes all 8 handmade chocolate pun cards personalized for Namuu', () => {
+  assert.equal(birthdayConfig.chocolateBox.cards.length, 8);
+  const names = birthdayConfig.chocolateBox.cards.map((c) => c.chocolateName);
+  for (const required of ['Choco Pie', 'Gems', 'Fuse', 'Pulse', 'Silk', 'KitKat', '5 Star', 'Kisses']) {
+    assert.ok(names.includes(required), `Missing chocolate card: ${required}`);
+  }
+  assert.ok(birthdayConfig.chocolateBox.boxTag.includes('Namuu'));
+});
+
+test('personalLetter preserves the user heartfelt Hinglish message faithfully', () => {
+  const fullLetter = birthdayConfig.personalLetter.paragraphs.join(' ');
+  for (const phrase of [
+    'chhod ke kabhi mat jaana',
+    'bachpana',
+    'behtar insaan',
+    'jalan',
+    'self respect',
+    'misunderstandings',
+    'BTW SORRY',
+  ]) {
+    assert.ok(fullLetter.includes(phrase), `Missing personal phrase: ${phrase}`);
+  }
+});

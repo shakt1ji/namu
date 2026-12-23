@@ -672,7 +672,7 @@ export function SceneHeartMoments({ onComplete }: SceneHeartMomentsProps) {
             }}
             className="magical-btn text-base sm:text-lg px-8 py-3"
           >
-            <span>Release 21 Birthday Wishes</span>
+            <span>Open Your Chocolate Gift Box 🍫</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </motion.button>
         )}

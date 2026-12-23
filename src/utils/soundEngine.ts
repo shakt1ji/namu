@@ -596,6 +596,83 @@ class SoundEngine {
     });
   }
 
+  // Tactile unboxing foley for the Chocolate Greeting Card Gift Box
+  private playFilteredNoiseBurst(
+    duration: number,
+    startFreq: number,
+    endFreq: number,
+    q: number,
+    peakGain: number,
+    delay = 0
+  ) {
+    if (this.muted) return;
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime + delay;
+    const length = Math.max(1, Math.floor(ctx.sampleRate * duration));
+    const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < length; i++) {
+      const env = Math.sin((i / length) * Math.PI);
+      data[i] = (Math.random() * 2 - 1) * env;
+    }
+
+    const src = ctx.createBufferSource();
+    src.buffer = buffer;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(startFreq, now);
+    filter.frequency.exponentialRampToValueAtTime(Math.max(80, endFreq), now + duration);
+    filter.Q.value = q;
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(peakGain, now + duration * 0.25);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    src.start(now);
+  }
+
+  public playBoxOpen() {
+    if (this.muted) return;
+    // Soft cardboard lid slide
+    this.playFilteredNoiseBurst(0.42, 320, 920, 1.3, 0.085, 0);
+    // Gentle shredded paper rustle
+    this.playFilteredNoiseBurst(0.28, 1800, 3200, 2.2, 0.032, 0.14);
+    // Warm fairy-lights reveal chime
+    const notes = [659.25, 880.0, 1174.66, 1318.51, 1760.0];
+    notes.forEach((f, idx) => {
+      this.playCelestaNote(f, 0.9, 0.038, 0.22 + idx * 0.065);
+    });
+  }
+
+  public playCardPickup() {
+    if (this.muted) return;
+    // Crisp cardstock slide off stack
+    this.playFilteredNoiseBurst(0.22, 1100, 2200, 1.8, 0.048, 0);
+    // Tiny metallic foil wrapper crinkle
+    this.playFilteredNoiseBurst(0.11, 3400, 5200, 3.0, 0.022, 0.08);
+    this.playCelestaNote(1174.66, 0.32, 0.024, 0.04);
+  }
+
+  public playCardFlip() {
+    if (this.muted) return;
+    // Quick smooth cardstock flick through air
+    this.playFilteredNoiseBurst(0.2, 760, 1950, 1.5, 0.044, 0);
+    this.playCelestaNote(1318.51, 0.34, 0.022, 0.05);
+  }
+
+  public playCardPlace() {
+    if (this.muted) return;
+    // Gentle matte paper settle tap on the table
+    this.playTone(155, 0.09, 'sine', 0.042, 0, 72);
+    this.playFilteredNoiseBurst(0.12, 900, 480, 1.2, 0.032, 0);
+  }
+
   // ==========================================================================
   // SYNCHRONIZED 3D FLIGHT AUDIO (Wind, Wingbeat, Vrindavan Flute & Tanpura)
   // ==========================================================================

@@ -9,6 +9,7 @@ import { Scene4MiniGames } from './components/scenes/Scene4MiniGames';
 import { Scene5MemoryMachine } from './components/scenes/Scene5MemoryMachine';
 import { SceneUniverse } from './components/scenes/SceneUniverse';
 import { SceneHeartMoments } from './components/scenes/SceneHeartMoments';
+import { SceneChocolateBox } from './components/scenes/SceneChocolateBox';
 import { Scene6Wishes } from './components/scenes/Scene6Wishes';
 import { SceneVrindavanFlight } from './components/scenes/SceneVrindavanFlight';
 import { Scene7FinalLetter } from './components/scenes/Scene7FinalLetter';
@@ -16,7 +17,7 @@ import { Scene8Celebration } from './components/scenes/Scene8Celebration';
 import { birthdayConfig } from './config/birthdayConfig';
 import { soundEngine } from './utils/soundEngine';
 
-type SceneIndex = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11;
+type SceneIndex = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
 
 const SCENE_MOODS: Record<SceneIndex, SceneMood> = {
   1: 'envelope',
@@ -26,17 +27,18 @@ const SCENE_MOODS: Record<SceneIndex, SceneMood> = {
   5: 'memories',
   6: 'universe',
   7: 'memories',
-  8: 'wishes',
+  8: 'memories',
   9: 'wishes',
-  10: 'letter',
-  11: 'celebration',
+  10: 'wishes',
+  11: 'letter',
+  12: 'celebration',
 };
 
 function getInitialScene(): SceneIndex {
   if (typeof window === 'undefined') return 1;
   const raw = new URLSearchParams(window.location.search).get('scene');
   const parsed = raw ? Number.parseInt(raw, 10) : 1;
-  if (Number.isInteger(parsed) && parsed >= 1 && parsed <= 11) {
+  if (Number.isInteger(parsed) && parsed >= 1 && parsed <= 12) {
     return parsed as SceneIndex;
   }
   return 1;
@@ -48,6 +50,7 @@ export default function App() {
   const [muted, setMuted] = useState(false);
   const [audioStarted, setAudioStarted] = useState(false);
   const [flight3DActive, setFlight3DActive] = useState(false);
+  const [chocolateBoxActive, setChocolateBoxActive] = useState(false);
 
   useEffect(() => {
     const unsub = soundEngine.subscribe((isMuted, isStarted) => {
@@ -94,14 +97,17 @@ export default function App() {
 
   const handleReplay = () => {
     setFlight3DActive(false);
+    setChocolateBoxActive(false);
     setReplayKey((k) => k + 1);
     setScene(1);
   };
 
+  const useDarkSoundPill = flight3DActive || chocolateBoxActive;
+
   return (
     <main className="relative w-full min-h-[100dvh] overflow-x-hidden bg-[#12071e]">
-      {/* Persistent Layered Magical Sky Canvas (pauses cleanly while full-screen 3D WebGL Flight is active) */}
-      {!flight3DActive && <MagicalBackdrop mood={SCENE_MOODS[scene]} />}
+      {/* Persistent Layered Magical Sky Canvas (pauses cleanly while full-screen 3D Flight or Chocolate Tabletop is active) */}
+      {!flight3DActive && !chocolateBoxActive && <MagicalBackdrop mood={SCENE_MOODS[scene]} />}
 
       {/* Discreet Floating Soundtrack Control */}
       <div className="fixed top-4 right-4 sm:top-5 sm:right-5 z-50">
@@ -118,8 +124,8 @@ export default function App() {
           }
           title={`${birthdayConfig.music.title} — ${birthdayConfig.music.artist}`}
           className={`h-11 rounded-full flex items-center gap-2.5 px-3 sm:px-4 text-pink-100 hover:border-amber-200/60 hover:scale-[1.03] transition-transform cursor-pointer focus-visible:outline-2 focus-visible:outline-[#ffd48a] ${
-            flight3DActive
-              ? 'bg-[#160824]/85 border border-amber-200/35'
+            useDarkSoundPill
+              ? 'bg-[#2a1420]/85 border border-amber-200/40 shadow-lg backdrop-blur-md'
               : 'magical-glass'
           }`}
         >
@@ -166,19 +172,26 @@ export default function App() {
             <SceneHeartMoments key="scene-heart-moments" onComplete={() => setScene(8)} />
           )}
           {scene === 8 && (
-            <Scene6Wishes key="scene-6" onComplete={() => setScene(9)} />
+            <SceneChocolateBox
+              key="scene-chocolate-box"
+              onComplete={() => setScene(9)}
+              onActiveChange={setChocolateBoxActive}
+            />
           )}
           {scene === 9 && (
+            <Scene6Wishes key="scene-6" onComplete={() => setScene(10)} />
+          )}
+          {scene === 10 && (
             <SceneVrindavanFlight
               key="scene-vrindavan-flight"
-              onComplete={() => setScene(10)}
+              onComplete={() => setScene(11)}
               onFlightActiveChange={setFlight3DActive}
             />
           )}
-          {scene === 10 && (
-            <Scene7FinalLetter key="scene-7" onComplete={() => setScene(11)} />
-          )}
           {scene === 11 && (
+            <Scene7FinalLetter key="scene-7" onComplete={() => setScene(12)} />
+          )}
+          {scene === 12 && (
             <Scene8Celebration key="scene-8" onReplay={handleReplay} />
           )}
         </AnimatePresence>

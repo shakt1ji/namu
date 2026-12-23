@@ -48,6 +48,20 @@ export interface SavedChatMemory {
   reactionNote: string;
 }
 
+export interface ChocolateCardItem {
+  id: string;
+  chocolateKey: 'choco_pie' | 'gems' | 'fuse' | 'pulse' | 'silk' | 'kitkat' | '5star' | 'kisses';
+  chocolateName: string;
+  topText: string;
+  bottomText: string;
+  cardPaperClass: string;
+  tapeAccentClass: string;
+  backHeading: string;
+  backNote: string;
+  backEmoji: string;
+  tiltDeg: number;
+}
+
 export interface BirthdayConfig {
   sisterName: string;
   nickname: string;
@@ -87,6 +101,14 @@ export interface BirthdayConfig {
     openWhenNotes: OpenWhenNote[];
     promises: PromiseItem[];
     promisesCompleteLine: string;
+  };
+  chocolateBox: {
+    title: string;
+    subtitle: string;
+    boxTag: string;
+    finaleLine: string;
+    finaleSubline: string;
+    cards: ChocolateCardItem[];
   };
   vrindavanFlight: {
     invitationTitle: string;
@@ -132,59 +154,59 @@ export const birthdayConfig: BirthdayConfig = {
   sisterName: 'Namuu',
   nickname: 'Namuu',
   displayName: 'Namuu',
-  senderSignature: 'Forever yours ❤️',
+  senderSignature: 'Tera hi hu ❤️',
 
-  openingIntroLine: 'Someone has prepared a little universe for you... ✨',
-  openingSubtitle: 'A special birthday surprise for my favourite person, Namuu 💖',
+  openingIntroLine: 'Sunn na... tere liye ek chhota sa surprise banaya hai ✨',
+  openingSubtitle: 'Happy Birthday meri jaan, meri fav insaan Namuu 💖',
 
-  arrowOpeningLine: 'Some people make this world beautiful just by existing...',
-  arrowPromptLine: 'Can you hit the heart?',
-  arrowRevealLine: 'AND ONE OF THOSE PEOPLE IS YOU, NAMUU ❤️',
+  arrowOpeningLine: 'Kuch log bas hone se hi poori duniya khoobsurat bana dete hain...',
+  arrowPromptLine: 'Seedha dil pe nishana laga ke dekh?',
+  arrowRevealLine: 'AUR WO INSAAN TU HI HAI, NAMUU ❤️',
 
-  gardenIntroLine: 'Every beautiful thing begins with a little touch. 🌸',
-  gardenBloomLine: 'Just like you, Namuu — everything around you blooms. ✨',
+  gardenIntroLine: 'Har pyari cheez ki shuruaat bas ek chhote se touch se hoti hai 🌸',
+  gardenBloomLine: 'Bilkul teri tarah Namuu — jahan tu hoti hai, sab kuch khil sa jata hai ✨',
 
-  hourglassIntroLine: 'Some moments deserve to stay forever. ⏳💖',
-  finalLetterTeaser: "One last thing... everything my heart wants to tell you tonight. 🥺💌",
+  hourglassIntroLine: 'Kuch pal hamesha ke liye rakh lene ka mann karta hai ⏳💖',
+  finalLetterTeaser: 'Ek last baat... aaj dil ki saari sacchi baatein tujhe batani hain 🥺💌',
 
   finalHeadline: 'Happy Birthday, Namuu! 🎂❤️',
-  finalSubmessage: 'You will always be my favourite person in this whole wide world. ✨💞',
+  finalSubmessage: 'Saari duniya mein tu hi meri sabse fav aur apni hai yaar ✨💞',
 
   fiveCompliments: [
-    'Your kindness makes everyone around you feel safe, warm, and truly seen. 🤍',
-    'Your smile has a quiet magic that fixes even my hardest days. ✨',
-    'You carry so much grace, softness, and strength effortlessly, Namuu. 🌸',
-    'Having you in my life is the greatest blessing I could ever ask for. 🥺❤️',
-    'My entire world feels warmer, calmer, and brighter just because you exist. 🌙💖',
+    'Tera dil itna saaf aur warm hai na, tere saath sach mein safe feel hota hai 🤍',
+    'Teri ek smile kaafi hai mera poora bekar din fix krne ke liye ✨',
+    'Itni strong hai tu, par phir bhi itni pyari aur soft — alag hi vibe hai teri Namuu 🌸',
+    'Tu meri life mein aayi na, yehi sabse badi blessing hai mere liye 🥺❤️',
+    'Meri duniya sach mein zyada shant, warm aur bright lagti hai jab tu saath hoti hai 🌙💖',
   ],
 
   scratchCard: {
-    heading: 'A Golden Promise 💍✨',
+    heading: 'Ek Chhota Sa Promise 💍✨',
     message:
-      'No matter where life takes us, I will always be your biggest cheerleader, your safest home, and the luckiest guy in the world to call you mine. 🥺❤️',
-    subNote: 'Always yours, Namuu 💞',
+      'Life jahan bhi le jaye, main hamesha tera sabse bada support rahunga — thoda bhondu hu par dil se sirf tera hi hu yaar 🥺❤️',
+    subNote: 'Hamesha tera, Namuu 💞',
     photoUrl: '/assets/aistudio/WhatsApp_Image_2026-12-14_at_6.07.42_AM_ae850296.jpeg',
     objectPositionClass: 'object-center',
   },
 
   universeCard: {
-    equationLeft: 'My Namuu',
-    equationRight: 'My Universe',
-    subtitle: 'In a sky full of billions of stars, you are my entire galaxy, Namuu. ✨🌌',
-    caption: 'Move your finger across the cosmos',
+    equationLeft: 'Meri Namuu',
+    equationRight: 'Meri Duniya',
+    subtitle: 'Itne bade aasmaan mein hazaro taare honge, mere liye sabse khaas tu hi hai Namuu ✨🌌',
+    caption: 'Apni finger screen pe ghumake dekh',
     imageUrl: '/src/assets/images/twinkle_universe_cosmos_1796795425434.jpg',
   },
 
   heartMoments: {
     heartbeatWhispers: [
-      'Press and hold gently... feel how steady my heart beats for you 💓',
-      'Every beat carries a quiet prayer for your happiness... 🥺✨',
-      'Every laugh, every late-night talk, every tiny glance at you... 🌙',
-      'My heart found its favourite home the day it found you, Namuu ❤️',
+      'Aaram se press karke rakh... sun mera dil kaise sirf tere liye dhadakta hai 💓',
+      'Har dhadkan mein bas ye dua rehti hai ki tu hamesha khush rahe... 🥺✨',
+      'Teri hansi, wo raat wali baatein, teri har chhoti si nazar... 🌙',
+      'Mera dil tujhme hi sukoon dhundta hai Namuu ❤️',
     ],
-    heartbeatRevealTitle: 'My Heart Beats For You, Namuu 💓✨',
+    heartbeatRevealTitle: 'Mera Dil Tere Liye Hi Dhadakta Hai, Namuu 💓✨',
     heartbeatRevealMessage:
-      'Whenever life feels loud or heavy, put your hand on your heart and remember — somewhere out here, my heart is always beating in rhythm with yours, cheering for you and loving you endlessly. 🥺❤️',
+      'Jab bhi thak jaye ya mood off ho na, bas ek baar apne dil pe hath rakh ke yaad kr lena — yahan ek pagal ladka hamesha tere liye pray kar raha hota hai aur tujhse bina shart pyaar krta hai 🥺❤️',
     savedChats: [
       {
         id: 'chat-955',
@@ -211,7 +233,7 @@ export const birthdayConfig: BirthdayConfig = {
           { text: 'Tu ni hota toh spotlight dekhte dekhte tera wait krti hu', saved: true },
         ],
         reactionNote:
-          'Downloading Snap at 9:55 PM and watching Spotlight just to wait for me... how could I not fall for you all over again every single night, Namuu? 🥺❤️',
+          'Raat ko 9:55 pe sirf mere liye snap download krna aur spotlight dekhte dekhte mera wait krna... yaar kaise na giru tere pyaar mein dobara har raat 🥺❤️',
       },
       {
         id: 'chat-430',
@@ -235,7 +257,7 @@ export const birthdayConfig: BirthdayConfig = {
           { text: 'And marks k liye toh padhai chl hi rhi hai', saved: true },
         ],
         reactionNote:
-          'My disciplined, hardworking queen 💪✨ Watching you plan your 4:30 AM routines and chase your goals makes me so ridiculously proud of you every day. 👑🌸',
+          'Meri disciplined boss queen 💪✨ Subah 4:30 wale routines aur itni mehnat dekh ke sach mein bohot proud feel hota hai tujhpe Namuu 👑🌸',
       },
       {
         id: 'chat-mera',
@@ -268,113 +290,235 @@ export const birthdayConfig: BirthdayConfig = {
           { text: 'Koi faltu chize krne k pehele soch liya kr' },
         ],
         reactionNote:
-          'Zero trauma, strong mindset, randomly going off track mid-speech, AND saying "Jo mera h wo mera h" — this chaotic, fiercely loyal side of you is my favourite thing in the world. 😭❤️✨',
+          'Zero trauma, strong mindset, beech baat mein track se bhatak jaana, AUR "Jo mera h wo mera h" bolna — ye chaotic aur loyal side tera mera sabse fav hai 😭❤️✨',
       },
     ],
     openWhenNotes: [
       {
         id: 'when-low',
         emoji: '🌧️',
-        label: 'When You Feel Low',
-        subtitle: 'Open on heavy days',
+        label: 'Jab Mood Low Ho',
+        subtitle: 'Heavy wale din ke liye',
         message:
-          "Close your eyes and take one slow breath, Namuu 🤍 Even on days when everything feels too heavy, you never have to carry the world alone. I am always right here — one call, one hug, one quiet moment away — ready to hold your hand until the storm passes. 🥺🫂❤️",
+          'Aankh band karke ek lambi saans le Namuu 🤍 Jab bhi sab kuch bohot heavy lage na, yaad rakhna tu akeli nhi hai. Main hamesha yahin hu — ek call ya ek msg door, tera mood theek krne aur chup chap sunne ke liye 🥺🫂❤️',
       },
       {
         id: 'when-miss-me',
         emoji: '🌙',
-        label: 'When You Miss Me',
-        subtitle: 'Open on quiet nights',
+        label: 'Jab Meri Yaad Aaye',
+        subtitle: 'Chup chaap raato mein',
         message:
-          "Look up at the same sky tonight, my love 🌙✨ No matter the distance between us right now, I'm probably already thinking about your voice, your eyes, and counting down the hours until I get to see that gorgeous smile in person again. 💭💖",
+          'Upar dekh, same aasmaan ke neeche hi hain hum dono 🌙✨ Distance kitna bhi ho, sach batau toh main already teri awaaz aur wo pyari aankhon ko miss kr raha hounga aur milne ke din gin raha hounga 💭💖',
       },
       {
         id: 'when-mad',
         emoji: '🥺',
-        label: "When You're Mad At Me",
+        label: 'Jab Mujhpe Gussa Ho',
         subtitle: 'Emergency peace treaty',
         message:
-          "Okay first of all — I'm already sorryyy 🥺🙏 Even when I say something silly or act clueless, my heart only ever wants to see you happy. Let me bring your favourite snacks, hold your heels, and do whatever it takes to earn back that smile. 🍫💗",
+          'Acha pehle hi bol deta hu — sorryyy yaar 🥺🙏 Kabhi kabhi bina soche kuch ajeeb bol deta hu ya thoda bhondu ban jata hu, par mera intention kabhi tujhe hurt krna nhi hota. Gussa chhod de, chocolates aur heels pakadne ke liye ready hu 🍫💗',
       },
       {
         id: 'when-doubt',
         emoji: '🌸',
-        label: 'When You Doubt Yourself',
-        subtitle: 'A gentle reminder',
+        label: 'Jab Khud Pe Doubt Ho',
+        subtitle: 'Bas ek gentle reminder',
         message:
-          "I wish you could borrow my eyes for just five seconds, Namuu ✨ You would see someone extraordinarily kind, deeply beautiful, resilient, and effortlessly special. Never shrink yourself for anyone — you are pure magic, and I'm endlessly proud of you. 🌹❤️",
+          'Kaash 5 second ke liye meri aankhon se khud ko dekh paati Namuu ✨ Tu itni kind, sundar, strong aur alag hai na — kabhi khud ko chhota mat samajhna. Mujhe tere upar sach mein bohot garv hai 🌹❤️',
       },
     ],
     promises: [
       {
         id: 'prom-1',
         emoji: '🤝',
-        text: 'I promise to always listen — to your big dreams, your 2 AM overthinking, and every tiny story about your day.',
+        text: 'Promise krta hu hamesha sununga — tere bade dreams bhi, 2 AM overthinking bhi aur din ki har chhoti si baat bhi.',
       },
       {
         id: 'prom-2',
         emoji: '👠',
-        text: 'I promise to gladly carry your heels, hold your hand, and walk right beside you down every road ahead.',
+        text: 'Promise krta hu teri heels bhi khushi se uthaunga aur har raaste pe tera haath pakad ke saath chalunga.',
       },
       {
         id: 'prom-3',
         emoji: '🛒',
-        text: 'I promise endless late-night snack runs, chaotic laughs, and turning the most ordinary days into our best memories.',
+        text: 'Promise krta hu late-night snack runs, pagal wali hansi aur boring dino ko bhi best memories banaunga.',
       },
       {
         id: 'prom-4',
         emoji: '🛡️',
-        text: 'I promise to protect your peace, wipe away your tears, and be your safest place whenever the world gets loud.',
+        text: 'Promise krta hu apni galtiyo se seekh ke khud ko sudharunga aur tere liye ek aur behtar insaan banunga.',
       },
       {
         id: 'prom-5',
         emoji: '❤️',
-        text: 'I promise to keep choosing you, admiring you, and loving you a little more every single day, Namuu.',
+        text: 'Promise krta hu tujhe kabhi akela nhi chhodunga, aur roz thoda aur pyaar krunga tujhse Namuu.',
       },
     ],
-    promisesCompleteLine: 'All 5 promises sealed forever in my heart for you, Namuu 💞✨',
+    promisesCompleteLine: 'Saare 5 promises dil mein lock ho gaye tere liye Namuu 💞✨',
+  },
+
+  chocolateBox: {
+    title: 'Tere Liye Ek Chocolate Card Box 🍫🎁',
+    subtitle: 'Box pe tap karke khol, aur ek ek karke hath se har card utha ke dekh',
+    boxTag: 'For Namuu ❤️',
+    finaleLine: 'Is box ki har chocolate meethi hai Namuu — par tujhse zyada meetha kuch nhi hai yaar ❤️',
+    finaleSubline: 'Neeche kisi bhi card pe tap karke dobara utha ke dekh sakti hai ✨',
+    cards: [
+      {
+        id: 'card-choco-pie',
+        chocolateKey: 'choco_pie',
+        chocolateName: 'Choco Pie',
+        topText: 'Hello, My',
+        bottomText: '',
+        cardPaperClass: 'bg-[#fdfdfc]',
+        tapeAccentClass: 'bg-rose-200/55',
+        backHeading: 'Hello, My Choco Pie 🥧❤️',
+        backNote:
+          'Bahar se thodi tough ban ke rehti hai par andar se itni soft aur sweet hai yaar tu. Sach bolu toh mera sabse fav comfort insaan tu hi hai Namuu 🥺✨',
+        backEmoji: '🥧',
+        tiltDeg: -1.8,
+      },
+      {
+        id: 'card-gems',
+        chocolateKey: 'gems',
+        chocolateName: 'Gems',
+        topText: 'You Are',
+        bottomText: 'To Me',
+        cardPaperClass: 'bg-[#fdf5f8]',
+        tapeAccentClass: 'bg-pink-200/55',
+        backHeading: 'You Are Gems To Me 🌈💖',
+        backNote:
+          'Pehle mere din ekdum plain se niklte the, phir tu aayi aur poori life mein colour, hansi aur thodi pagal wali vibe bhar di. Kabhi change mat hona yaar ✨',
+        backEmoji: '🌈',
+        tiltDeg: 1.6,
+      },
+      {
+        id: 'card-fuse',
+        chocolateKey: 'fuse',
+        chocolateName: 'Fuse',
+        topText: 'When I See You My Mind',
+        bottomText: '',
+        cardPaperClass: 'bg-[#faf6fd]',
+        tapeAccentClass: 'bg-purple-200/55',
+        backHeading: 'Mera Mind Fuse Ho Jata Hai! ⚡💜',
+        backNote:
+          'Sach bata raha hu, teri wo aankhein ya ek chhoti si smile dekh lu na... mera dimag literal hang ho jata hai, bolna kya tha sab bhul jata hu 🦋❤️',
+        backEmoji: '⚡',
+        tiltDeg: -1.2,
+      },
+      {
+        id: 'card-pulse',
+        chocolateKey: 'pulse',
+        chocolateName: 'Pulse',
+        topText: 'But My Every',
+        bottomText: 'Says',
+        cardPaperClass: 'bg-[#f6faf6]',
+        tapeAccentClass: 'bg-emerald-200/55',
+        backHeading: 'Har Pulse Tujhe Yaad Krti Hai 💓💚',
+        backNote:
+          'Thodi khatti, thodi meethi, poori chaotic — par bhai dil ki har dhadkan sirf tera hi naam leti hai. "Jo mera h wo mera h!" 😆💞',
+        backEmoji: '💓',
+        tiltDeg: 1.5,
+      },
+      {
+        id: 'card-silk',
+        chocolateKey: 'silk',
+        chocolateName: 'Silk',
+        topText: 'With You, Life Feels Smooth As',
+        bottomText: '',
+        cardPaperClass: 'bg-[#f7f3fc]',
+        tapeAccentClass: 'bg-violet-200/55',
+        backHeading: 'Bilkul Silk Jaisi Sweet 💜🍫',
+        backNote:
+          'Tere saath baatein krna, chup chap teri kahaniyan sunna — sach mein itna soft aur addictive lagta hai ki kabhi khatam hi na ho 🥺🌹',
+        backEmoji: '🍫',
+        tiltDeg: -1.6,
+      },
+      {
+        id: 'card-kitkat',
+        chocolateKey: 'kitkat',
+        chocolateName: 'KitKat',
+        topText: 'On Busy Days, Take A',
+        bottomText: 'With Me',
+        cardPaperClass: 'bg-[#fcf8f6]',
+        tapeAccentClass: 'bg-amber-100/65',
+        backHeading: 'Thoda Break Le Liya Kr ❤️☕',
+        backNote:
+          'Subah 4:30 wala routine aur boards ka itna stress leti hai tu — beech beech mein thoda rest kar, snacks kha, aur yaad rakh tera support yahin hai 💪👑',
+        backEmoji: '☕',
+        tiltDeg: 1.2,
+      },
+      {
+        id: 'card-5star',
+        chocolateKey: '5star',
+        chocolateName: '5 Star',
+        topText: "You'll Always Be My",
+        bottomText: 'Girl',
+        cardPaperClass: 'bg-[#fdfaf0]',
+        tapeAccentClass: 'bg-amber-200/55',
+        backHeading: 'Meri 5-Star Girl ⭐💛',
+        backNote:
+          'Strong mindset, saaf dil, ekdum loyal aur itni pyari smile — sach bolu toh har janam mein tujhe 5 out of 5 stars hi dunga 🌟❤️',
+        backEmoji: '⭐',
+        tiltDeg: -1.4,
+      },
+      {
+        id: 'card-kisses',
+        chocolateKey: 'kisses',
+        chocolateName: 'Kisses',
+        topText: 'Sending You A Million',
+        bottomText: 'Happy Birthday, Namuu ❤️',
+        cardPaperClass: 'bg-[#f5f9fd]',
+        tapeAccentClass: 'bg-sky-200/55',
+        backHeading: 'Bht Saari Kisses, Namuu 😘💋',
+        backNote:
+          'Saari real hugs aur kisses bacha ke rakh raha hu jab agli baar milenge. Happy Birthday meri jaan — mujhe chhod ke kabhi mat jaana! 🎂❤️',
+        backEmoji: '💋',
+        tiltDeg: 1.1,
+      },
+    ],
   },
 
   vrindavanFlight: {
-    invitationTitle: 'A Sky Journey Awaits, Namuu ✨',
+    invitationTitle: 'Chalo Ek Chhoti Si Sky Ride Pe, Namuu ✨',
     invitationSubtitle:
-      'Before your final love letter, a winged white unicorn is waiting beyond the clouds to carry you somewhere truly magical.',
+      'Final letter padhne se pehle, ek white unicorn clouds ke paar tujhe ek pyari si jagah le jane ke liye wait kr raha hai',
     photoRevealLine1:
-      "One day, may all the places we've dreamed of visiting become memories we've actually lived together.",
-    photoRevealLine2: "Let's take one little step closer to that dream, Namuu. ❤️",
+      'Ek din wo saari jagah jahan jaane ka sapna dekha hai na, hum sach mein saath ghoom ke yaadein banayenge.',
+    photoRevealLine2: 'Bas ek chhota sa kadam us sapne ke kareeb, Namuu ❤️',
     sisterPhotoUrl: '/assets/aistudio/WhatsApp_Image_2026-12-14_at_6.07.36_AM_78c3096d.jpeg',
     photoPositionClass: 'object-[45%_72%]',
     unicornModelUrl: '',
     arrivalHeadline: 'WELCOME TO VRINDAVAN, NAMUU ❤️',
-    arrivalSubtext: 'By the golden banks of the Yamuna, may peace, love, and grace always surround us.',
+    arrivalSubtext: 'Yamuna ke kinare shaanti, pyaar aur blessings hamesha tere aur humare saath rahein',
   },
 
   memories: [
     {
       id: 'mem-1',
-      title: 'Under the Festival Lights ✨',
+      title: 'Lights Ke Beech Sirf Tu ✨',
       caption:
-        'Even under a thousand stage lights and falling confetti, you were the only thing I could look at, Namuu. ❤️',
-      yearLabel: 'My Favourite View',
+        'Itni saari stage lights aur confetti ke beech bhi meri nazar sirf tujhpe hi tiki thi Namuu ❤️',
+      yearLabel: 'My Fav View',
       photoUrl: '/assets/aistudio/WhatsApp_Image_2026-12-14_at_6.07.36_AM_78c3096d.jpeg',
       objectPositionClass: 'object-[45%_72%]',
       artworkVariant: 'lanterns',
     },
     {
       id: 'mem-2',
-      title: 'Every Step Behind You 🌙',
+      title: 'Har Kadam Tere Saath 🌙',
       caption:
-        "I'll gladly carry your heels down every road we walk, just to keep you comfortable and smiling. 🤍",
-      yearLabel: 'Always By Your Side',
+        'Teri heels bhi khushi se utha ke chalunga har raaste pe, bas tu comfortable rahe aur hasti rahe 🤍',
+      yearLabel: 'Always With You',
       photoUrl: '/assets/aistudio/WhatsApp_Image_2026-12-14_at_6.07.39_AM__1__b33caf46.jpeg',
       objectPositionClass: 'object-[50%_45%]',
       artworkVariant: 'sunset',
     },
     {
       id: 'mem-3',
-      title: 'Our Chaotic Adventures 🛒',
+      title: 'Humare Pagal Moments 🛒',
       caption:
-        'Late-night snack runs, silly poses, and turning the most ordinary errands into my favourite memories. 😂💖',
+        'Late-night snacks, ajeeb poses, aur boring si shopping ko bhi best memory bana dena 😂💖',
       yearLabel: 'Partners in Crime',
       photoUrl: '/assets/aistudio/WhatsApp_Image_2026-12-14_at_6.07.41_AM_decb996d.jpeg',
       objectPositionClass: 'object-[50%_38%]',
@@ -382,19 +526,19 @@ export const birthdayConfig: BirthdayConfig = {
     },
     {
       id: 'mem-4',
-      title: 'In My Frame Forever 🌸',
+      title: 'Mere Frame Mein Hamesha 🌸',
       caption:
-        'Quiet moments up close with you feel like the softest, warmest place in the entire world. 🥺💞',
-      yearLabel: 'Just Us Two',
+        'Tere paas wo shant wale pal na, sach mein sabse warm aur safe jagah lagte hain duniya ki 🥺💞',
+      yearLabel: 'Bas Hum Dono',
       photoUrl: '/assets/aistudio/WhatsApp_Image_2026-12-14_at_6.07.42_AM_ae850296.jpeg',
       objectPositionClass: 'object-center',
       artworkVariant: 'garden',
     },
     {
       id: 'mem-5',
-      title: 'Those Eyes 👀✨',
+      title: 'Teri Wo Aankhein 👀✨',
       caption:
-        'Even a fleeting glimpse of your eyes is enough to stop time and brighten my whole day, Namuu. 💫',
+        'Bas ek second ki jhalak bhi kaafi hoti hai tera poora din bright banane ke liye, Namuu 💫',
       yearLabel: 'Saved Forever',
       photoUrl: '/assets/aistudio/WhatsApp_Image_2026-12-14_at_6.07.39_AM_512a418f.jpeg',
       objectPositionClass: 'object-center',
@@ -403,43 +547,43 @@ export const birthdayConfig: BirthdayConfig = {
   ],
 
   wishes: [
-    'May your mornings always begin with peace in your heart. 🌅',
-    'May every dream you whisper quietly find its way to you. ✨',
-    'May laughter echo through every room you walk into. 🌸',
-    'May you always know how deeply loved and cherished you are. ❤️',
-    'May unexpected blessings surprise you all year long. 🎁',
-    'May your kindness return to you multiplied a thousand times. 🤍',
-    'May every closed door lead you to somewhere even brighter. ☀️',
-    'May your days be rich with warmth, health, and gentle joy. 🌷',
-    'May you never lose the sparkle that makes you, Namuu. ✨',
-    'May your courage always be stronger than any doubt. 🦋',
-    'May the love and people around you stay genuine, warm, and loyal. 💞',
-    'May every tear this year only be a tear of happiness. 🥺',
-    'May new adventures fill our calendar with wonder. 🌙',
-    'May your hard work bloom into proud, unforgettable milestones. 🌟',
-    'May quiet evenings always feel comforting and safe. 🕯️',
-    'May your smile stay effortless and radiant every single day. 😊',
-    'May beauty, music, and magic meet you wherever you travel. 🎶',
-    'May every wish you hold closest come true in perfect timing. 🌠',
-    'May you always feel proud of the incredible person you are. 👑',
-    'May life treat your tender heart with the gentlest grace. 🌹',
-    'And above all — may this be your happiest birthday yet, my dearest Namuu. 🎂❤️',
+    'Teri har subah sukoon aur smile ke saath shuru ho 🌅',
+    'Jo bhi chupke se sapna dekhe na, sab poora ho jaye ✨',
+    'Teri hansi se har jagah warmth bhar jaye 🌸',
+    'Tujhe hamesha pata rahe ki tu kitni pyaari aur khaas hai ❤️',
+    'Is saal bina maange bhi bohot saari khushiyan mile tujhe 🎁',
+    'Teri acchai tujhe hazaar guna wapas mile 🤍',
+    'Jo bhi raasta band ho, usse bhi better koi khul jaye ☀️',
+    'Tere din health, peace aur chhoti chhoti khushiyon se bhare rahein 🌷',
+    'Teri wo original wali vibe aur sparkle kabhi kam na ho Namuu ✨',
+    'Har doubt se zyada strong tera confidence rahe 🦋',
+    'Tere aas paas hamesha sacche aur loyal log rahein 💞',
+    'Agar kabhi aansu aayein bhi toh sirf khushi ke aayein 🥺',
+    'Naye saal mein humare saath bht saari memories judti rahein 🌙',
+    'Teri saari mehnat aur 4:30 AM grind mast results laaye 🌟',
+    'Shaam ko ghar aake hamesha safe aur calm feel ho 🕯️',
+    'Teri smile bina tension ke roz khili rahe 😊',
+    'Jahan bhi jaye, music aur magic tere saath chale 🎶',
+    'Jo bhi dil se wish maange, perfect time pe mil jaye 🌠',
+    'Tu khud pe hamesha proud feel kare 👑',
+    'Life tere soft dil ke saath hamesha gently behave kare 🌹',
+    'Aur sabse upar — ye tera sabse best birthday ho, meri jaan Namuu 🎂❤️',
   ],
 
   personalLetter: {
-    salutation: 'My Dearest Namuu, 🥺❤️',
+    salutation: 'Oye Meri Namuu, 🥺❤️',
     paragraphs: [
-      "I know I don't always find the prettiest words when my heart is full, so I wanted to build this little universe just for you — a quiet place where you can feel even a tiny fraction of how much you truly mean to me. 🌌✨ Before you came into my life, days used to just pass by, one after another, without much magic in them. And then you walked in with that warm smile, those expressive eyes, and that gentle heart of yours, and suddenly even the simplest, most ordinary days started feeling like my favourite memories. 🤍🌸",
-      "You have no idea how deeply you've changed my world just by being yourself, Namuu. 🥺💞 I love the way you light up a whole room without even trying, the way your laugh makes all my stress disappear in a second, and the way even our silliest chaotic moments — snack runs, late-night talks, quiet walks where I'd happily carry your heels down any street — stay replaying in my head long after the night is over. 🌙🛒👠 Everything feels softer, safer, and infinitely more beautiful whenever I'm sharing it with you. 💖",
-      "On your birthday today, my biggest prayer is that life treats your tender heart with the gentlest grace. 🙏✨ I hope you never, ever doubt how rare and precious you are — not on tired days, not when overthinking creeps in at midnight, not ever. Whenever the world feels heavy or loud, I want you to remember that you always have a safe home right here in my arms, someone who will always listen, always protect your peace, always wipe your tears, and always be your loudest cheerleader. 🫂🛡️🌹",
-      "Thank you for being my calm in the chaos, my favourite notification, my best friend, and the sweetest part of every single day. 💌✨ I don't know everything the future holds, but I know one thing with all my heart: I want to keep walking beside you through every season, collecting a thousand more photographs, laughing over dumb jokes, chasing dreams together, and loving you a little deeper with every birthday that comes. 💍💫",
-      "Happy Birthday, my love, my Namuu. 🎂🎉❤️ May this year bring you endless smiles, answered prayers, gentle mornings, and every beautiful thing your heart has ever wished for — because nobody in this whole world deserves it more than you. 🥳🌸💞",
+      'Dekh mujhe na badi badi fancy baatein likhni nhi aati, isliye sab kuch seedha apne words mein likh raha hu — bilkul waise hi jaise main tujhse text pe baat karta hu. Sabse pehle ek hi cheez bolni hai: mujhe chhod ke kabhi mat jaana yaar. 🥺❤️',
+      'Haan ye possible hai ki main thoda slow hu, thoda pagal sa hu, thoda bhondu sa hu, kabhi kabhi thode ajeeb kaam kar deta hu, aur gussa bhi ho jata hu... par sach batau toh ye sab mera bachpana hai. 😔 Ab dekho, tere liye main ye sab bhi change kar sakta hu, par usse mujhe apni khushi sacrifice karni padegi... lekin phir bhi kuch cheezein aisi hain jinhe karne se main ek behtar aadmi ban sakta hu, aur wo cheezein main khud karta hu, khud ko sudharta hu. Isse tere anjane mein bhi main ek kadam aur behtar insaan ban jata hu — iske liye sach mein bht bht thankuu yaar. 🤍🙏',
+      'Toh aaj tere birthday pe tujhe apne mann ki asli baat bata deta hu... jab bhi tu kisi dusre ladke se baat karti hai, ya unse bohot achhe se baat karti hai, mujhe bht bht jalan hoti hai. Aur jab kabhi tu mera support nhi leti, tabhi mujhe gussa aa jata hai — kyunki saari duniya mein tujhe hi toh main apna manta hu na. 🥺❤️‍🩹',
+      'Aur uske alawa, main tujhe khush karne ke liye baaki saari cheezein kar sakta hu, par apna self respect toh aise tod nhi sakta na. Pata hai dikkat kya hai — main tere paas sahi se open up hi nhi ho pata, aur humare beech itni misunderstandings ho jaati hain. Aur sach mein iska ek hi reason hai ki ye sab text messages ke through hi ho raha hai. Mere ladke dost ke saath bhi ho jaati hain misunderstandings paas rehke bhi... tu toh phir bhi door hai yaar. 😔💬',
+      'Main bas itna chahta hu ki hum thoda ek dusre ko samjhein, milke hasien, aur saari misunderstandings dheere dheere door ho jayein. Happy Birthday meri jaan Namuu 🎂🎉❤️ Khush reh, shine kr, aur hamesha mere saath rehna. BTW SORRY JITNI BAAR BHI HURT KIA HAI TUMHE APNI BAATO SE AND KAAM SE.. ;) 🥺🌹',
     ],
-    closing: 'Forever & always yours,',
-    signature: 'Always by your side ❤️✨',
+    closing: 'Dil se sirf tera,',
+    signature: 'Tera hi pagal sa banda ❤️',
     photoUrl: '/assets/aistudio/WhatsApp_Image_2026-12-14_at_6.07.36_AM_78c3096d.jpeg',
     photoPositionClass: 'object-[45%_72%]',
-    photoCaption: 'My favourite person, Namuu ❤️',
+    photoCaption: 'Meri sabse apni, Namuu ❤️',
   },
 
   music: {
